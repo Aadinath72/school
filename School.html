@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Explorer - Discover Our Learning Spaces</title>
+    <style>
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --accent-color: #ff006e;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .explore-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background-color: #ff006e;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .exploration-content {
+            display: none;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .exploration-content.active {
+            display: block;
+        }
+        
+        .content-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .content-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Discover Our School Environment</h1>
+            <p class="tagline">Explore the vibrant learning spaces that inspire creativity, curiosity, and academic excellence in our students.</p>
+            <button class="explore-btn" id="start-exploring">Start Exploring</button>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <div class="navigation">
+            <div class="nav-item active" data-target="classrooms">Classrooms</div>
+            <div class="nav-item" data-target="library">Library</div>
+            <div class="nav-item" data-target="science-lab">Science Lab</div>
+            <div class="nav-item" data-target="sports-facilities">Sports</div>
+            <div class="nav-item" data-target="arts-center">Arts Center</div>
+            <div class="nav-item" data-target="cafeteria">Cafeteria</div>
+        </div>
+        
+        <div id="classrooms" class="exploration-content active">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a50f3255-81d7-4322-8f0b-a7d51bfc41d7.png" alt="Modern classroom with interactive whiteboard, student desks arranged in groups, and colorful educational posters on walls" class="content-image">
+                <h2>Interactive Learning Classrooms</h2>
+            </div>
+            <p>Our classrooms are designed to foster active learning and collaboration. Each space is equipped with cutting-edge technology, flexible seating arrangements, and resources that support diverse learning styles.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Smart Technology</h3>
+                    <p>Interactive whiteboards, document cameras, and student response systems enhance the learning experience and engagement.</p>
+                </div>
+                <div class="feature">
+                    <h3>Flexible Spaces</h3>
+                    <p>Movable furniture allows for various classroom configurations to support individual work, group discussions, or presentations.</p>
+                </div>
+                <div class="feature">
+                    <h3>Learning Resources</h3>
+                    <p>Access to digital and physical resources including textbooks, tablets, and reference materials for all subject areas.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="library" class="exploration-content">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2d8d0231-a2b9-41d3-a9cb-47949fccb6dc.png" alt="Spacious modern school library with bookshelves, reading nooks, computer stations, and students studying at tables" class="content-image">
+                <h2>Knowledge Hub Library</h2>
+            </div>
+            <p>Our library is more than just books - it's a dynamic learning commons that serves as the intellectual heart of our school. With over 15,000 physical titles and access to numerous digital resources, students can explore topics that interest them beyond the curriculum.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Extensive Collection</h3>
+                    <p>Fiction and non-fiction titles across all subject areas, carefully selected to support learning and personal growth.</p>
+                </div>
+                <div class="feature">
+                    <h3>Research Center</h3>
+                    <p>Computers with access to academic databases and one-on-one research assistance from our trained librarians.</p>
+                </div>
+                <div class="feature">
+                    <h3>Reading Spaces</h3>
+                    <p>Comfortable seating areas designed for both focused silent reading and collaborative study sessions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="science-lab" class="exploration-content">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac929ebd-9b65-46c3-bf75-1d14f884ca02.png" alt="Modern science laboratory with lab benches, microscopes, safety equipment, and students conducting experiments" class="content-image">
+                <h2>Cutting-Edge Science Labs</h2>
+            </div>
+            <p>Our science facilities provide students with hands-on experience in biology, chemistry, physics, and environmental science. Safety-certified equipment and modern instrumentation allows for authentic scientific investigations.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Biology Lab</h3>
+                    <p>Microscopes, dissection equipment, and specimen collections for studying life sciences at all levels.</p>
+                </div>
+                <div class="feature">
+                    <h3>Chemistry Lab</h3>
+                    <p>Fume hoods, analytical balances, and glassware for safe chemical experimentation and analysis.</p>
+                </div>
+                <div class="feature">
+                    <h3>Physics & Engineering</h3>
+                    <p>Equipment for mechanics, electricity, optics experiments and robotics/engineering projects.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="sports-facilities" class="exploration-content">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e2acd741-9d68-4e46-b524-23cfaa9c919b.png" alt="Large school gymnasium with basketball court, bleachers, and athletes practicing on the court" class="content-image">
+                <h2>Comprehensive Sports Facilities</h2>
+            </div>
+            <p>Our athletic complex supports physical education, competitive sports, and recreational activities for all students. The facilities are designed to promote physical health, teamwork, and sportsmanship.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Gymnasium</h3>
+                    <p>Multi-purpose space for basketball, volleyball, badminton, and indoor physical education activities.</p>
+                </div>
+                <div class="feature">
+                    <h3>Athletic Fields</h3>
+                    <p>Well-maintained soccer fields, baseball diamonds, and track and field facilities for outdoor sports.</p>
+                </div>
+                <div class="feature">
+                    <h3>Fitness Center</h3>
+                    <p>Weight training equipment, treadmills, and aerobic spaces for personal fitness development.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="arts-center" class="exploration-content">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c13436d9-e445-4be5-97c0-59ff45a7e54d.png" alt="Art studio with easels, pottery wheels, students working on various creative projects, and colorful artwork displayed on walls" class="content-image">
+                <h2>Creative Arts Center</h2>
+            </div>
+            <p>The arts are an essential part of our curriculum, with facilities that encourage creative expression through visual arts, music, drama, and multimedia production. Students can explore their artistic talents and develop technical skills.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Art Studio</h3>
+                    <p>Space for drawing, painting, sculpture, printmaking, and digital art with professional-grade materials.</p>
+                </div>
+                <div class="feature">
+                    <h3>Performing Arts</h3>
+                    <p>Black box theater, band and choir rooms, and practice spaces for developing performance skills.</p>
+                </div>
+                <div class="feature">
+                    <h3>Media Lab</h3>
+                    <p>Digital audio and video production equipment for filmmaking, photography, and graphic design projects.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="cafeteria" class="exploration-content">
+            <div class="content-header">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d7279556-4653-4343-8e25-43455cfe797c.png" alt="School cafeteria with serving stations, round tables with students eating and socializing, and menu boards on walls" class="content-image">
+                <h2>Nutritious Dining Spaces</h2>
+            </div>
+            <p>Our cafeteria provides healthy meal options in a welcoming environment that promotes social interaction and community building. Nutritional education is integrated into the dining experience.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Healthy Choices</h3>
+                    <p>Daily offerings include fresh fruits, vegetables, whole grains, and protein options to fuel active minds.</p>
+                </div>
+                <div class="feature">
+                    <h3>Dietary Accommodations</h3>
+                    <p>Meals available for various dietary needs including vegetarian, vegan, gluten-free, and allergy-conscious options.</p>
+                </div>
+                <div class="feature">
+                    <h3>Outdoor Seating</h3>
+                    <p>Patio area with picnic tables for enjoying meals outside during pleasant weather.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>© 2023 School Explorer. All rights reserved.</p>
+            <p>Experience our learning environment firsthand - schedule a visit today!</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.exploration-content');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all nav items
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    
+                    // Add active class to clicked nav item
+                    this.classList.add('active');
+                    
+                    // Hide all content sections
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Show the corresponding content section
+                    const targetId = this.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+            
+            // Scroll to content when explore button is clicked
+            const exploreBtn = document.getElementById('start-exploring');
+            exploreBtn.addEventListener('click', function() {
+                document.querySelector('.main-container').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Animation for features on scroll
+            const features = document.querySelectorAll('.feature');
+            
+            const featureObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            features.forEach(feature => {
+                feature.style.opacity = 0;
+                feature.style.transform = 'translateY(20px)';
+                feature.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                featureObserver.observe(feature);
+            });
+        });
+    </script>
+</body>
+</html>
+
